@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhanced Web UI</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://i.pinimg.com/originals/ef/3b/42/ef3b42ceb18014af07c46182bacf1f0b.gif') no-repeat center center fixed;
+      background-size: cover;
+      color: #212529;
+    }
+
+    /* Add a semi-transparent overlay for readability */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+      z-index: -1; /* Send it behind the content */
+    }
+
+    /* Navigation Bar Styles */
+    .navbar {
+      background-color: rgba(52, 58, 64, 0.9); /* Semi-transparent background */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar a {
+      color: #f8f9fa;
+      text-decoration: none;
+      padding: 8px 16px;
+      display: inline-block;
+      font-weight: 500;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .navbar a:hover {
+      background-color: #495057;
+      border-radius: 4px;
+      color: #f1f1f1;
+    }
+
+    /* Body Section */
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: calc(100vh - 50px);
+      text-align: center;
+      z-index: 1; /* Ensure it is above the overlay */
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #f8f9fa;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      color: #d4d4d4;
+      animation: fadeInUp 1.2s ease-in-out;
+    }
+
+    .button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+    }
+
+    .button:hover {
+      background-color: #218838;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <div class="nav-logo">
+      <a href="#">BrandLogo</a>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- Body Section -->
+  <div class="container">
+    <h1>Welcome to Our Website</h1>
+    <p>Explore our services and get started with us today!</p>
+    <a href="http://127.0.0.1:5000/" class="button">EMAIL PHISHING</a>
+    <a href="http://127.0.0.1:7000/" class="button">WEB_PSHINING</a>
+  </div>
+</body>
+</html>

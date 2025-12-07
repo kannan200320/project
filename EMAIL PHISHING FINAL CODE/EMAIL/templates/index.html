@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Phishing Detection</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .info-section {
+            background: rgba(51, 65, 85, 0.6);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: slideIn 1s ease-in-out;
+        }
+
+        .tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: left;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .tip-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .tip-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .tip-card p {
+            font-size: 1rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            background: rgba(51, 65, 85, 0.6);
+            color: #f8fafc;
+            font-size: 1.1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+            animation: slideIn 1s ease-in-out;
+        }
+
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.2);
+        }
+
+        .severity-meter {
+            width: 100%;
+            height: 12px;
+            background: rgba(51, 65, 85, 0.6);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            animation: slideIn 1s ease-in-out;
+        }
+
+        .severity-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #60a5fa, #a855f7);
+            transition: width 0.5s ease;
+        }
+
+        button {
+            width: 100%;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #60a5fa, #a855f7);
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: slideIn 1s ease-in-out;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(96, 165, 250, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .result {
+            margin-top: 2rem;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 1.4rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .result.visible {
+            opacity: 1;
+        }
+
+        .safe {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: #4ade80;
+        }
+
+        .danger {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tip-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <i class="fas fa-shield-alt"></i>
+            Email Phishing Scanner
+        </h1>
+        
+        <div class="info-section">
+            <h2>
+                <i class="fas fa-lightbulb"></i>
+                Security Tips
+            </h2>
+            <div class="tips">
+                <div class="tip-card">
+                    <i class="fas fa-envelope-circle-check"></i>
+                    <h3>Verify Sender</h3>
+                    <p>Always double-check the sender's email address for subtle misspellings or suspicious domains.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-link-slash"></i>
+                    <h3>Link Safety</h3>
+                    <p>Hover over links before clicking. Never click on unexpected or suspicious URLs.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-spell-check"></i>
+                    <h3>Content Check</h3>
+                    <p>Watch for poor grammar, spelling errors, and urgent demands for action.</p>
+                </div>
+            </div>
+        </div>
+
+        <form action="/predict" method="post">
+            <textarea 
+                name="sub" 
+                placeholder="Paste your suspicious email content here for analysis..."
+                required
+            ></textarea>
+            
+            <div class="severity-meter">
+                <div class="severity-fill"></div>
+            </div>
+            
+            <button type="submit">
+                <i class="fas fa-search-dollar"></i>
+                Analyze Email
+            </button>
+        </form>
+
+        <div class="result" {{ans}}>
+            <h2>{{msg}}</h2>
+        </div>
+    </div>
+
+    <audio id="alarmSound" src="static/alarm.mp3" preload="auto"></audio>
+
+    <script>
+        const form = document.querySelector('form');
+        const severityFill = document.querySelector('.severity-fill');
+        const result = document.querySelector('.result');
+
+        form.addEventListener('submit', (e) => {
+            severityFill.style.width = '100%';
+            const button = form.querySelector('button');
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            button.disabled = true;
+        });
+
+        {% if trigger_alarm %}
+            document.getElementById('alarmSound').play();
+            result.classList.add('danger', 'pulse');
+            setTimeout(() => {
+                alert("⚠️ WARNING: High probability of phishing detected!");
+            }, 500);
+        {% endif %}
+
+        {% if msg %}
+            result.classList.add('visible');
+        {% endif %}
+
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', () => {
+            const content = textarea.value;
+            if (content.length > 10) {
+                severityFill.style.width = '30%';
+            } else {
+                severityFill.style.width = '0%';
+            }
+        });
+    </script>
+</body>
+</html>

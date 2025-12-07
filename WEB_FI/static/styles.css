@@ -1,0 +1,331 @@
+/* General Styles */
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background: #f0f0f0;
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+p {
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+ul {
+  padding: 0;
+}
+
+li {
+  list-style: none;
+}
+
+blockquote {
+  font-style: italic;
+  margin: 20px 0;
+}
+
+cite {
+  display: block;
+  text-align: right;
+  font-style: normal;
+}
+
+/* Form Styles */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  display: block;
+  background: #ffcc00;
+  color: #333;
+  font-size: 1rem;
+  padding: 10px 20px;
+  text-decoration: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #e6b800;
+}
+
+/* Header Styles */
+header {
+  background: #333;
+  color: #fff;
+  padding: 1rem 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.nav-links li {
+  margin-right: 20px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ffcc00;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #fff;
+  margin-left: 20px;
+}
+
+/* Hero Section Styles */
+.hero {
+  position: relative;
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 200px 0;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: #ffcc00;
+  color: #333;
+  font-size: 1rem;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #e6b800;
+}
+
+/* Features Section Styles */
+.features {
+  background: #fff;
+  padding: 100px 0;
+}
+
+.feature-item {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.feature-item img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+}
+
+.feature-item h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.feature-item p {
+  font-size: 1.1rem;
+}
+
+/* How It Works Section Styles */
+.how-it-works {
+  background: #f0f0f0;
+  padding: 100px 0;
+}
+
+.step {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.step img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+}
+
+.step h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.step p {
+  font-size: 1.1rem;
+}
+
+/* Testimonials Section Styles */
+.testimonials {
+  background: #fff;
+  padding: 100px 0;
+}
+
+.testimonial {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.testimonial img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.testimonial blockquote {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.testimonial cite {
+  font-size: 1.2rem;
+  font-style: normal;
+  color: #666;
+}
+
+/* Call to Action Section Styles */
+.cta {
+  background: #ffcc00;
+  color: #333;
+  text-align: center;
+  padding: 100px 0;
+}
+
+.cta h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+.cta .cta-btn {
+  background: #333;
+  color: #fff;
+}
+
+.cta .cta-btn:hover {
+  background: #555;
+}
+
+/* About Us Section Styles */
+.about {
+  background: #f0f0f0;
+  padding: 100px 0;
+}
+
+.about p {
+  font-size: 1.1rem;
+}
+
+/* Contact Section Styles */
+.contact {
+  background: #fff;
+  padding: 100px 0;
+}
+
+.contact form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.contact button {
+  display: block;
+  background: #333;
+  color: #fff;
+  font-size: 1rem;
+  padding: 10px 20px;
+  text-decoration: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact button:hover {
+  background: #555;
+}
+
+/* Footer Styles */
+footer {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.social-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.social-links li {
+  margin: 0 10px;
+}
+
+.social-links a {
+  color: #fff;
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #ffcc00;
+}

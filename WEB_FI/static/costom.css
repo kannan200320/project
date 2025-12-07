@@ -1,0 +1,70 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+#particles-js {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #1a1a1a;
+  background-image: url('');
+  background-size: cover;
+  background-position: 50% 50%;
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.navbar {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.section-padding {
+  padding: 60px 0;
+}
+
+.about img {
+  border-radius: 8px;
+}
+
+.features .feature {
+  margin-bottom: 30px;
+}
+
+.features .feature i {
+  color: #007bff;
+  margin-bottom: 15px;
+}
+
+.contact {
+  background: #007bff;
+  color: white;
+}
+
+.footer {
+  background: #000;
+}

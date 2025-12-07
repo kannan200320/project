@@ -1,0 +1,62 @@
+{
+    "admin": {
+        "email": "abc@gmail.com",
+        "password": "123"
+    },
+    "bas": {
+        "email": "abc@gmail.com",
+        "password": "321"
+    },
+    "vijay": {
+        "email": "abc@gmail.com",
+        "password": "123"
+    },
+    "mani": {
+        "email": "bas@gmail.com",
+        "password": "123"
+    },
+    "soundarya": {
+        "email": "cgokul765@gmail.com",
+        "password": "123"
+    },
+    "kannan": {
+        "email": "navaneethakannan27@gmail.com",
+        "password": "kannan"
+    },
+    "kanna": {
+        "email": "navaneethakannan27@gmail.com",
+        "password": "123"
+    },
+    "kans": {
+        "email": "navaneethakannan27@gmail.com",
+        "password": "kans"
+    },
+    "kannanbnk": {
+        "email": "navaneethakannan27@gmail.com",
+        "password": "kannanbnk"
+    },
+    "bkannan": {
+        "email": "navaneethakannan27@gmail.com",
+        "password": "1"
+    },
+    "sudharshan": {
+        "email": "jr207884@gmail.com",
+        "password": "sudharshan"
+    },
+    "navaneethakannan": {
+        "email": "navaneethakannan27@gmail.com",
+        "password": "12345"
+    },
+    "swathi": {
+        "email": "swathi27@gmail.com",
+        "password": "swathi"
+    },
+    "sindhu": {
+        "email": "sindhu@gmail.com",
+        "password": "sindhu"
+    },
+    "kanimozhi": {
+        "email": "kanimozhi@gmail.com",
+        "password": "kanimozhi2001"
+    }
+}

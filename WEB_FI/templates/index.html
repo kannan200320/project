@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This website is developed for identifying the safety of URLs.">
+    <meta name="keywords" content="phishing URL, phishing, cyber security, machine learning, classifier, Python">
+    <meta name="author" content="VAIBHAV BICHAVE">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <!-- Custom CSS -->
+    <link href="static/styles.css" rel="stylesheet">
+    <!-- Page Title -->
+    <title>URL Detection</title>
+
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light gray background */
+            overflow: hidden; /* Prevent scrolling caused by the video */
+        }
+
+        #background-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 1%;
+            min-height: 1%;
+            width: auto;
+            height: auto;
+            z-index: -1; /* Ensure the video stays behind other content */
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .form {
+            background-color: #ffffff; /* White background for form */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #007bff; /* Bootstrap primary color */
+            text-align: center;
+        }
+
+        .button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+
+        .form__input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+        }
+
+        .form__label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #6c757d; /* Bootstrap secondary color */
+            transition: all 0.3s ease;
+        }
+
+        #form2 {
+            display: none; /* Initially hide the result section */
+        }
+
+        .button1,
+        .button2 {
+            display: none; /* Hide the continue buttons until result is shown */
+            margin-top: 10px;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .button1 {
+            background-color: #28a745; /* Bootstrap success color */
+        }
+
+        .button2 {
+            background-color: #dc3545; /* Bootstrap danger color */
+        }
+
+        .alert-danger {
+            display: none; /* Hide the danger alert initially */
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <video autoplay muted loop id="background-video">
+        <source src="static/videoplayback.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mx-auto form" id="form1">
+                <h2>PHISHING URL DETECTION</h2>
+                <br>
+                <form action="/index" method="post">
+                    <input type="text" class="form__input" name='url' id="url" placeholder="Enter URL" required />
+                    <label for="url" class="form__label">URL</label>
+                    <button class="button">Check here</button>
+                </form>
+            </div>
+
+            <div class="col-md-6 mx-auto form" id="form2">
+                <br>
+                <h6 class="right"><a href="{{ url }}" target="_blank">{{ url }}</a></h6>
+                <br>
+                <div class="alert alert-danger" id="danger-alert">
+                    <strong>Danger!</strong> This website is unsafe to use.
+                </div>
+                <h3 id="prediction"></h3>
+                <button class="button button1" id="button1" role="button" onclick="window.open('{{url}}')"
+                    target="_blank">Continue</button>
+                <button class="button button2" id="button2" role="button" onclick="window.open('{{url}}')"
+                    target="_blank">Still want to Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio element for danger sound -->
+    <audio id="danger-sound" src="static/danger-alarm-23793.mp3" preload="auto"></audio>
+
+    <!-- Bootstrap JS dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
+        integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        // Example logic for displaying prediction based on 'xx' variable
+        let x = '{{xx}}';
+        let num = x * 100;
+        if (0 <= x && x < 0.50) {
+            num = 100 - num;
+        }
+        let txtx = num.toString();
+        if (x <= 1 && x >= 0.50) {
+            var label = "Website is " + txtx + "% safe to use...";
+            document.getElementById("prediction").innerHTML = label;
+            document.getElementById("button1").style.display = "block";
+        } else if (0 <= x && x < 0.50) {
+            var label = "Website is " + txtx + "% unsafe to use..."
+            document.getElementById("prediction").innerHTML = label;
+            document.getElementById("button2").style.display = "block";
+            document.getElementById("danger-alert").style.display = "block"; // Show the danger alert
+            document.getElementById("danger-sound").play(); // Play the danger sound
+        }
+        document.getElementById("form2").style.display = "block"; // Show the result section
+    </script>
+
+</body>
+
+</html>
